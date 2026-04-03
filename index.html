@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>weloveschool | Home</title>
+    
+    <style>
+        body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; font-family: 'Segoe UI', sans-serif; background: #fff; }
+
+        /* --- SCHOOL MODE: THE ALIBI --- */
+        #school-mode { display: block; width: 100%; height: 100%; background: #f8f9fa; }
+        .header { background: #fff; border-bottom: 1px solid #ddd; padding: 15px 30px; display: flex; align-items: center; justify-content: space-between; }
+        .content { padding: 40px; color: #3c4043; }
+        .assignment-box { background: #fff; border: 1px solid #dadce0; border-radius: 8px; padding: 20px; max-width: 600px; line-height: 1.6; }
+
+        /* --- GAMING MODE: THE REVENUE --- */
+        #gaming-mode { display: none; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: #000; z-index: 9999; }
+        iframe { width: 100%; height: 100%; border: none; outline: none; }
+
+        /* THE GHOST SWITCH (Bottom Right Corner) */
+        #mode-toggle {
+            position: fixed;
+            bottom: 0; right: 0;
+            width: 20px; height: 20px;
+            background: transparent;
+            cursor: pointer;
+            z-index: 10000;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mode-toggle" onclick="toggleMode()"></div>
+
+    <div id="school-mode">
+        <div class="header">
+            <div style="display:flex; align-items:center;">
+                <img src="https://www.gstatic.com/images/branding/googlelogo/svg/googlelogo_clr_74x24dp.svg" alt="Google" width="74">
+                <span style="margin-left:10px; font-size: 1.1rem; color: #5f6368;">weloveschool Portal</span>
+            </div>
+            <div style="color: #5f6368; font-size: 0.8rem;">Session ID: WS-2026-X</div>
+        </div>
+        <div class="content">
+            <div class="assignment-box">
+                <h2 style="margin-top:0; color: #1a73e8;">Unit 1: Cloud Architecture</h2>
+                <p><strong>Assignment:</strong> Testing static site deployment via GitHub Pages for educational mirrors.</p>
+                <p>Status: <span style="color: #188038; font-weight: bold;">Verified</span></p>
+                <p style="font-size: 0.9rem; color: #70757a;">Ensure all documentation is submitted before the period ends.</p>
+                <button style="background:#1a73e8; color:white; border:none; padding:10px 20px; border-radius:4px; cursor: default;">View Documentation</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="gaming-mode">
+        <iframe 
+            id="game-frame" 
+            src="https://playgama.com/export/game/hazmob-fps-online-shooter?clid=p_1ad7647c-3354-43b6-bd4f-94366ff31914" 
+            allow="fullscreen; pointer-lock; autoplay; accelerometer; keyboard" 
+            frameborder="0">
+        </iframe>
+    </div>
+
+    <script>
+        let isGaming = false;
+
+        function toggleMode() {
+            const school = document.getElementById('school-mode');
+            const gaming = document.getElementById('gaming-mode');
+
+            if (!isGaming) {
+                // GO GAMING
+                school.style.display = 'none';
+                gaming.style.display = 'block';
+                document.title = "Working..."; 
+                if (gaming.requestFullscreen) gaming.requestFullscreen();
+                isGaming = true;
+            } else {
+                // GO SCHOOL (PANIC)
+                school.style.display = 'block';
+                gaming.style.display = 'none';
+                document.title = "weloveschool | Home";
+                if (document.exitFullscreen) document.exitFullscreen();
+                isGaming = false;
+            }
+        }
+
+        // THE Q PANIC KEY
+        document.addEventListener('keydown', (e) => {
+            if ((e.key === 'q' || e.key === 'Q' || e.key === 'Escape') && isGaming) {
+                toggleMode();
+            }
+        });
+    </script>
+</body>
+</html>
